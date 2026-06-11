@@ -14,15 +14,15 @@ description: "Short ideas and thoughts"
     {%- assign sorted_thoughts = site.thoughts | sort: 'date' | reverse -%}
     {%- for thought in sorted_thoughts -%}
       <blockquote>
+        {% if thought.date %}
+          <small style="float: right; padding: 15px 15px 0 0; color: #888; font-size: 0.8em;">
+            {{ thought.date | date: "%-d %B %Y" }}
+          </small>
+        {% endif %}
         {% if thought.title %}
           <p><strong>{{ thought.title }}</strong></p>
         {% endif %}
         {{ thought.content }}
-        {% if thought.date %}
-          <small style="display: block; text-align: right; margin-top: 10px; color: #888;">
-            {{ thought.date | date: "%-d %B %Y" }}
-          </small>
-        {% endif %}
       </blockquote>
     {%- endfor -%}
   </div>
