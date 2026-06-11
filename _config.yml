@@ -58,3 +58,5 @@ collections:
       output: true
    pcbs:
       output: true
+   thoughts:
+      output: true

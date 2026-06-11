@@ -1,0 +1,29 @@
+---
+layout: default
+title: Thoughts
+permalink: /thoughts/index.html
+description: "Short ideas and thoughts"
+---
+
+<link rel="stylesheet" href="/assets/css/quotes.css">
+
+<div class="Thoughts">
+  <h1 class="page-heading">{{ page.title }}</h1>
+
+  <div class="quote-group">
+    {%- assign sorted_thoughts = site.thoughts | sort: 'date' | reverse -%}
+    {%- for thought in sorted_thoughts -%}
+      <blockquote>
+        {% if thought.title %}
+          <p><strong>{{ thought.title }}</strong></p>
+        {% endif %}
+        {{ thought.content }}
+        {% if thought.date %}
+          <small style="display: block; text-align: right; margin-top: 10px; color: #888;">
+            {{ thought.date | date: "%-d %B %Y" }}
+          </small>
+        {% endif %}
+      </blockquote>
+    {%- endfor -%}
+  </div>
+</div>

@@ -1,1 +1,1 @@
-bundle exec jekyll serve --incremental --livereload --watch
+bundle exec jekyll serve --livereload --watch
